@@ -1,0 +1,29 @@
+Parallel and Distributed Computing Tasks-Report
+---------------------------------------------------
+
+Total images processed: 94
+
+Performance Comparison
+
+Method          | Time (s) | Speedup
+----------------|----------|---------
+Sequential      | 0.72     | 1.00x
+Parallel (2)    | 0.55     | 1.30x
+Parallel (4)    | 0.48     | 1.48x
+Parallel (8)    | 0.64     | 1.13x
+Distributed (2) | 0.87     | 0.83x
+
+Best Number of Workers:
+The best performance was achieved with **4 workers**, giving a speedup of **1.48x** over sequential execution.
+
+Analysis:
+Parallelism improved performance by dividing the workload among CPU cores. However, since the dataset (94 images) is relatively small, the overhead of creating and managing multiple processes reduced efficiency when using 8 workers. 
+In the distributed simulation, each node processed half of the dataset concurrently, but communication and coordination overhead made the total time slightly higher than sequential.
+
+Bottlenecks:
+- Process creation and synchronization overhead.
+- Disk I/O (reading/writing many small images).
+- Limited workload size (too few images to fully utilize all cores).
+
+Conclusion:
+Parallel and distributed approaches improved performance moderately. Optimal performance was achieved when the number of workers matched the system’s physical cores. For larger datasets, speedup would increase more significantly.
